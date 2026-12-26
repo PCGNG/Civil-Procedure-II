@@ -6,21 +6,22 @@
   <title>Civil Procedure II Reviewer by PCGNG</title>
   <style>
     :root {
-      --bg-left: #f0f6fc;
-      --bg-mid: #ffffff;
-      --bg-right: #f9fcff;
-      --primary: #1a4b84;
-      --primary-light: #e1eef9;
-      --accent-pink: #f48fb1;
-      --accent-pink-soft: #fce4ec;
+      --navy: #0e3d75;
+      --navy-dark: #0a2d57;
+      --blue-mid: #1a5496;
+      --blue-soft: #e9f2fc;
+      --blue-header-bg: #eff5fb;
+      --pink-accent: #f2a2bb;
+      --pink-active: #f8dfe6;
+      --border: #cbd8e6;
       --text-main: #1f2d3d;
-      --text-muted: #5a6d82;
-      --border: #cfe0f0;
+      --text-muted: #5a6b7c;
       --read-gray: #9aa5b1;
       --read-blue: #007bff;
       --star-gold: #f5b400;
       --note-yellow: #fff8c5;
       --note-border: #e5d87e;
+      --font-scale: 1;
     }
 
     * {
@@ -32,85 +33,76 @@
     body {
       font-family: "Century Gothic", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       color: var(--text-main);
-      background: #e6eff8;
+      background: #e9eff6;
       height: 100vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    /* Header */
+    /* Top Header */
     header {
-      background: linear-gradient(90deg, #133b6e, #1e5ca3);
+      background: var(--navy);
       color: #ffffff;
       padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 3px solid var(--accent-pink);
+      border-bottom: 3px solid var(--pink-accent);
       flex-shrink: 0;
+      gap: 12px;
     }
 
     header h1 {
-      font-size: 1.25rem;
-      letter-spacing: 0.5px;
+      font-size: 1.35rem;
       font-weight: 700;
-    }
-
-    header h1 span {
-      color: #ffd1e1;
-      font-weight: 600;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
 
     .header-controls {
       display: flex;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .btn {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .top-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 6px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: background 0.15s;
-      font-family: inherit;
-    }
-
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    .btn-action {
-      background: var(--primary-light);
-      color: var(--primary);
-      border: 1px solid var(--border);
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      white-space: nowrap;
+      transition: background 0.15s;
     }
 
-    .btn-action:hover,
-    .btn-action.active {
-      background: var(--accent-pink-soft);
-      border-color: var(--accent-pink);
+    .top-btn:hover,
+    .top-btn.active {
+      background: rgba(255, 255, 255, 0.3);
     }
 
-    /* Main 3-Pane Layout */
+    /* 3-Pane Workspace */
     .workspace {
       display: grid;
-      grid-template-columns: 32% 33% 35%;
+      grid-template-columns: 30% 35% 35%;
       flex: 1;
       overflow: hidden;
       min-height: 0;
+      background: #ffffff;
     }
 
     .pane {
@@ -126,108 +118,139 @@
     }
 
     .pane-header {
+      background: var(--blue-header-bg);
+      border-bottom: 1px solid var(--border);
       padding: 8px 12px;
-      background: var(--primary-light);
-      border-bottom: 2px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
-      flex-wrap: wrap;
     }
 
     .pane-title {
+      color: var(--navy);
       font-weight: 700;
-      color: var(--primary);
-      font-size: 0.92rem;
+      font-size: 0.96rem;
+    }
+
+    .repo-tag {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
     }
 
     .pane-body {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px;
+      padding: 12px;
     }
 
-    #leftPane { background: var(--bg-left); }
-    #midPane { background: var(--bg-mid); }
-    #rightPane { background: var(--bg-right); }
-
-    /* Search box */
+    /* Search */
     .search-bar {
       width: 100%;
-      padding: 6px 10px;
+      padding: 8px 12px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       margin-bottom: 10px;
       font-family: inherit;
+      outline: none;
     }
 
-    /* Tree Navigation */
-    .topic-group {
-      margin-bottom: 8px;
+    .search-bar:focus {
+      border-color: var(--blue-mid);
+    }
+
+    /* Syllabus Tree (Matches Basic Succession Screenshot) */
+    .part-group {
+      margin-bottom: 10px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #fff;
+      border-radius: 8px;
       overflow: hidden;
+      background: #ffffff;
     }
 
-    .topic-header {
-      padding: 8px 10px;
-      background: #e9f2fc;
-      color: var(--primary);
+    .part-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 12px;
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .part-header:hover {
+      background: var(--navy-dark);
+    }
+
+    .part-body {
+      display: none;
+    }
+
+    .part-group.open .part-body {
+      display: block;
+    }
+
+    .topic-block {
+      border-top: 1px solid #e2eaf2;
+    }
+
+    .topic-header {
+      background: #f5f9fe;
+      color: var(--navy);
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       user-select: none;
     }
 
     .topic-header:hover {
-      background: #dbeafa;
+      background: var(--blue-soft);
     }
 
-    .subtopic-list {
+    .topic-body {
       display: none;
-      padding: 4px 6px;
+      padding: 6px 8px 8px 12px;
     }
 
-    .topic-group.open .subtopic-list {
+    .topic-block.open .topic-body {
       display: block;
     }
 
-    .subtopic-item {
-      margin: 4px 0;
-      border-left: 3px solid var(--accent-pink);
-      padding-left: 8px;
-    }
-
     .subtopic-header {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #204a78;
-      padding: 5px 6px;
+      color: #214a76;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 6px 8px;
       cursor: pointer;
-      border-radius: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      border-radius: 4px;
+      user-select: none;
     }
 
-    .subtopic-header:hover,
-    .subtopic-header.active {
-      background: var(--accent-pink-soft);
+    .subtopic-header:hover {
+      background: #f0f5fc;
     }
 
     .case-list {
       display: none;
-      margin: 3px 0 6px 8px;
+      margin: 4px 0 6px 4px;
     }
 
-    .subtopic-item.open .case-list {
+    .subtopic-block.open .case-list {
       display: block;
     }
 
@@ -236,25 +259,29 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 4px 6px;
-      border-radius: 4px;
+      padding: 7px 9px;
+      border-radius: 6px;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
+      color: #394b5e;
+      line-height: 1.35;
+      margin-bottom: 3px;
+      border-left: 3px solid transparent;
     }
 
     .case-row:hover {
-      background: #edf4fc;
+      background: #f2f6fb;
     }
 
     .case-row.active {
-      background: #d8ebff;
+      background: var(--pink-active);
+      border-left-color: #c24b75;
+      color: #2d3748;
       font-weight: 700;
-      color: var(--primary);
     }
 
     .case-title {
       flex: 1;
-      line-height: 1.3;
     }
 
     .markers {
@@ -270,71 +297,107 @@
       cursor: pointer;
       font-size: 0.95rem;
       line-height: 1;
-      padding: 1px 2px;
+      padding: 2px;
+      color: #a9b5c2;
     }
 
-    .read-dot {
-      color: var(--read-gray);
-    }
-
-    .read-dot.is-read {
-      color: var(--read-blue);
-    }
-
-    .star-btn {
-      color: #c7d1dc;
-    }
-
-    .star-btn.is-starred {
+    .icon-btn.is-starred {
       color: var(--star-gold);
     }
 
-    /* Content Styling (1.5x readable & justified) */
-    .content-text {
-      font-size: 1.15rem;
+    .icon-btn.is-read {
+      color: var(--read-blue);
+    }
+
+    .icon-btn.has-note {
+      color: #c24b75;
+    }
+
+    /* Right Pane Header & Toolbar */
+    .right-header-wrap {
+      background: var(--blue-header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 8px;
+      flex-shrink: 0;
+    }
+
+    .right-case-title {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tool-btn {
+      background: #ffffff;
+      color: #1f2d3d;
+      border: 1px solid #c5d4e4;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tool-btn:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-mid);
+    }
+
+    .tool-btn.active {
+      background: var(--pink-active);
+      border-color: #c24b75;
+      color: #7a1c3f;
+    }
+
+    /* Readable Content Area */
+    .content-area {
+      font-size: calc(0.96rem * var(--font-scale));
       line-height: 1.65;
       text-align: justify;
+      color: #1f2d3d;
       white-space: pre-wrap;
       word-wrap: break-word;
     }
 
-    .article-hl {
-      background: #fce4ec;
-      color: #880e4f;
-      padding: 0 3px;
-      border-radius: 3px;
-      font-weight: 700;
+    .content-area table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92em;
     }
 
-    .digest-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
-      border-radius: 8px;
-      padding: 16px;
-      box-shadow: 0 2px 6px rgba(26, 75, 132, 0.06);
+    .content-area th,
+    .content-area td {
+      border: 1px solid #cbd8e6;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
     }
 
-    .case-badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      margin-right: 6px;
-      color: #fff;
+    .empty-state {
+      color: #5c6f82;
+      font-style: italic;
+      font-size: 0.92rem;
+      padding: 8px 4px;
+      line-height: 1.5;
     }
 
-    .badge-facts { background: #1e5ca3; }
-    .badge-issue { background: #c2185b; }
-    .badge-held { background: #2e7d32; }
-    .badge-ratio { background: #6a1b9a; }
-    .badge-fallo { background: #d84315; }
-
-    /* Post-it Note Panel */
+    /* Sticky Note Panel */
     .note-panel {
       display: none;
-      margin-top: 12px;
+      margin-bottom: 12px;
       background: var(--note-yellow);
       border: 1px solid var(--note-border);
       border-radius: 6px;
@@ -357,26 +420,51 @@
       outline: none;
     }
 
+    /* Paste Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 30, 52, 0.55);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: min(720px, 92vw);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-editor {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-height: 240px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
     .pdf-frame {
       width: 100%;
       height: 100%;
+      min-height: 520px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      min-height: 520px;
-      background: #fff;
-    }
-
-    .empty-state {
-      color: var(--text-muted);
-      font-style: italic;
-      font-size: 0.95rem;
-      padding: 20px 6px;
-      line-height: 1.5;
-    }
-
-    .progress-text {
-      font-size: 0.78rem;
-      color: #e6f2ff;
+      background: #ffffff;
     }
 
     @media (max-width: 960px) {
@@ -386,7 +474,7 @@
       }
       .pane {
         height: auto;
-        min-height: 300px;
+        min-height: 320px;
         border-right: none;
         border-bottom: 2px solid var(--border);
       }
@@ -395,21 +483,23 @@
 </head>
 <body>
   <header>
-    <h1>Civil Procedure II Reviewer <span>by PCGNG</span></h1>
+    <h1>Civil Procedure II Reviewer by PCGNG</h1>
     <div class="header-controls">
-      <span class="progress-text" id="progressCounter">0 / 0 read</span>
-      <button class="btn" id="expandAllBtn">Expand All</button>
-      <button class="btn" id="collapseAllBtn">Collapse All</button>
-      <button class="btn" id="togglePdfBtn">Topic PDF View</button>
-      <button class="btn" id="toggleNoteBtn">📌 Note</button>
+      <span class="progress-pill" id="progressPill">0 / 0 Read</span>
+      <button class="top-btn" id="expandAllBtn">Expand All</button>
+      <button class="top-btn" id="collapseAllBtn">Collapse All</button>
+      <button class="top-btn" id="toggleTopicPdfBtn">PDFs</button>
+      <button class="top-btn" id="fontDecBtn">A-</button>
+      <button class="top-btn" id="fontIncBtn">A+</button>
     </div>
   </header>
 
   <div class="workspace">
     <!-- Left Pane: Syllabus Tree -->
-    <section class="pane" id="leftPane">
+    <section class="pane">
       <div class="pane-header">
-        <span class="pane-title">Syllabus (Rules 40–71)</span>
+        <span class="pane-title">Syllabus (JD 221)</span>
+        <span class="repo-tag" id="repoLabel">Civil-Procedure-II</span>
       </div>
       <div class="pane-body">
         <input type="text" id="searchInput" class="search-bar" placeholder="Search topic or case..." />
@@ -417,126 +507,120 @@
       </div>
     </section>
 
-    <!-- Middle Pane: Overview / Topic PDF Viewer -->
-    <section class="pane" id="midPane">
+    <!-- Middle Pane: Overview / PDF -->
+    <section class="pane">
       <div class="pane-header">
-        <span class="pane-title" id="midTitle">Topic Overview</span>
+        <span class="pane-title" id="midTitle">Overview</span>
       </div>
       <div class="pane-body" id="midBody">
-        <div class="empty-state">Select a syllabus topic or subtopic on the left to load its overview from <code>Overviews/</code> or view its PDF from <code>PDFs/</code>.</div>
+        <div class="empty-state">Select a topic or subtopic on the left to view its overview from <code>Overviews/</code> or PDF from <code>PDFs/</code>.</div>
       </div>
     </section>
 
-    <!-- Right Pane: Case Digest / Per-Case PDF Viewer -->
-    <section class="pane" id="rightPane">
-      <div class="pane-header">
-        <span class="pane-title" id="rightTitle">Case Digest</span>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn-action" id="toggleCasePdfBtn" title="Switch between text digest and case PDF">Case PDF</button>
-          <button class="btn-action" id="markReadBtn" title="Toggle read status">Mark Read</button>
-          <button class="btn-action" id="copyRatioBtn" title="Copy Ratio Decidendi">Copy Ratio</button>
-          <button class="btn-action" id="nextCaseBtn" title="Go to next case">Next Case →</button>
+    <!-- Right Pane: Case Digest / Per-Case PDF / Note -->
+    <section class="pane">
+      <div class="right-header-wrap">
+        <div class="right-case-title" id="rightTitle">Select a case</div>
+        <div class="toolbar-row">
+          <button class="tool-btn" id="pasteBtn">📋 Paste</button>
+          <button class="tool-btn" id="casePdfBtn">📄 PDF</button>
+          <button class="tool-btn" id="noteBtn">📌 Note</button>
+          <button class="tool-btn" id="markReadBtn">Mark as Read</button>
+          <button class="tool-btn" id="copyRatioBtn">Copy Ratio</button>
+          <button class="tool-btn" id="nextCaseBtn">Next Case →</button>
         </div>
       </div>
       <div class="pane-body">
-        <div id="digestContainer">
-          <div class="empty-state">Select a case from the syllabus tree to load its text digest from <code>Digests/</code> or its PDF from <code>PDFs/</code>.</div>
-        </div>
-
         <div class="note-panel" id="notePanel">
-          <strong style="font-size:0.82rem; color:#6b5b00;">📌 Sticky Note (saved locally)</strong>
-          <textarea id="noteTextarea" placeholder="Write personal notes, doctrines, or reminders here..."></textarea>
+          <strong style="font-size:0.82rem; color:#6b5b00; display:block; margin-bottom:4px;">📌 Case Note (saved locally)</strong>
+          <textarea id="noteTextarea" placeholder="Type your notes for this case..."></textarea>
+        </div>
+        <div id="rightContent" class="content-area">
+          <div class="empty-state">Select a case from the syllabus tree to view its digest from <code>Digests/</code>, paste a digest, or open its PDF from <code>PDFs/</code>.</div>
         </div>
       </div>
     </section>
   </div>
 
-  <script>
-    // === CONFIG ===
-    const USER = "PCGNG";
-    const REPO = "Civil-Procedure-II"; // Update if your GitHub repository name differs
-    const STORAGE_KEY = `pcgng_civpro2_state_v1`;
+  <!-- Paste Digest Modal -->
+  <div class="modal-overlay" id="pasteModal">
+    <div class="modal-box">
+      <strong style="color:var(--navy);">Paste Case Digest (supports bold, italics &amp; tables)</strong>
+      <div id="pasteEditor" class="modal-editor" contenteditable="true"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="tool-btn" id="cancelPasteBtn">Cancel</button>
+        <button class="tool-btn active" id="savePasteBtn">Save Digest</button>
+      </div>
+    </div>
+  </div>
 
-    // === STATE ===
-    let syllabusData = [];
+  <script>
+    const REPO = "Civil-Procedure-II";
+    const STORAGE_KEY = "pcgng_civpro2_basic_succession_style_v1";
+
+    document.getElementById("repoLabel").textContent = REPO;
+
+    let syllabus = [];
     let flatCases = [];
-    let currentTopic = null;
-    let currentSubtopic = null;
     let currentCase = null;
-    let currentDigestRaw = "";
-    let pdfMode = false;      // Middle pane: Topic PDF
-    let casePdfMode = false;  // Right pane: Per-case PDF
+    let currentOverviewLabel = null;
+    let topicPdfMode = false;
+    let casePdfMode = false;
 
     const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     state.read = state.read || {};
     state.starred = state.starred || {};
     state.notes = state.notes || {};
+    state.pasted = state.pasted || {};
+    state.fontScale = state.fontScale || 1;
+
+    document.documentElement.style.setProperty("--font-scale", state.fontScale);
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateProgress();
     }
 
-    function sanitizeFilename(name) {
-      return name.replace(/[\/\\:*?"<>|]/g, " ").replace(/\s+/g, " ").trim();
+    function sanitize(str) {
+      return str.replace(/[\/\\:*?"<>|]/g, " ").replace(/\s+/g, " ").trim();
     }
 
     function updateProgress() {
       const total = flatCases.length;
       const done = flatCases.filter(c => state.read[c.id]).length;
-      document.getElementById("progressCounter").textContent = `${done} / ${total} read`;
-    }
-
-    function highlightArticles(text) {
-      return text.replace(/\b(Rule\s+\d+(?:\s*,\s*Sec\.?\s*\d+)?|Sec\.?\s*\d+|Section\s+\d+|Art\.?\s*\d+|R\.A\.\s*(?:No\.\s*)?\d+|P\.D\.\s*\d+|A\.M\.\s*No\.\s*[\d-]+(?:-SC)?)\b/gi,
-        `<span class="article-hl">$1</span>`
-      );
-    }
-
-    function formatDigest(raw) {
-      let escaped = raw
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-
-      escaped = highlightArticles(escaped);
-
-      escaped = escaped
-        .replace(/^(FACTS:?)/gim, `<span class="case-badge badge-facts">FACTS</span>`)
-        .replace(/^(ISSUES?:?)/gim, `<span class="case-badge badge-issue">ISSUE</span>`)
-        .replace(/^(HELD:?|RULING:?)/gim, `<span class="case-badge badge-held">HELD</span>`)
-        .replace(/^(RATIO(?:\s+DECIDENDI)?:?)/gim, `<span class="case-badge badge-ratio">RATIO</span>`)
-        .replace(/^(FALLO:?|DISPOSITIVE(?:\s+PORTION)?:?)/gim, `<span class="case-badge badge-fallo">FALLO</span>`);
-
-      return `<div class="digest-card content-text">${escaped}</div>`;
+      document.getElementById("progressPill").textContent = `${done} / ${total} Read`;
     }
 
     async function loadSyllabus() {
       try {
         const res = await fetch("syllabus.json");
-        syllabusData = await res.json();
+        syllabus = await res.json();
         flatCases = [];
-        syllabusData.forEach((topic, tIdx) => {
-          (topic.subtopics || []).forEach((sub, sIdx) => {
-            (sub.cases || []).forEach((cs, cIdx) => {
-              const safeTopic = sanitizeFilename(topic.topic);
-              const safeTitle = sanitizeFilename(cs.title);
-              flatCases.push({
-                id: `${tIdx}-${sIdx}-${cIdx}`,
-                topic: topic.topic,
-                subtopic: sub.title,
-                title: cs.title,
-                file: cs.file || `Digests/${safeTopic}/${safeTitle}.txt`,
-                pdf: cs.pdf || `PDFs/${safeTopic}/${safeTitle}.pdf`
+        syllabus.forEach((part, pIdx) => {
+          (part.topics || []).forEach((topic, tIdx) => {
+            (topic.subtopics || []).forEach((sub, sIdx) => {
+              (sub.cases || []).forEach((cs, cIdx) => {
+                const title = typeof cs === "string" ? cs : cs.title;
+                const safeTitle = sanitize(title);
+                const safeTopic = sanitize(topic.title);
+                flatCases.push({
+                  id: `${pIdx}-${tIdx}-${sIdx}-${cIdx}`,
+                  part: part.part,
+                  topic: topic.title,
+                  subtopic: sub.title,
+                  title,
+                  file: (cs && cs.file) || `Digests/${safeTopic}/${safeTitle}.txt`,
+                  pdf: (cs && cs.pdf) || `PDFs/${safeTopic}/${safeTitle}.pdf`
+                });
               });
             });
           });
         });
         renderTree();
         updateProgress();
-      } catch (err) {
+      } catch (e) {
         document.getElementById("syllabusTree").innerHTML =
-          `<div class="empty-state">Could not load <code>syllabus.json</code>. Make sure it is in the same folder as <code>index.html</code>.</div>`;
+          `<div class="empty-state">Could not load <code>syllabus.json</code>.</div>`;
       }
     }
 
@@ -545,202 +629,224 @@
       container.innerHTML = "";
       const q = filter.toLowerCase().trim();
 
-      syllabusData.forEach((topic, tIdx) => {
-        const topicEl = document.createElement("div");
-        topicEl.className = "topic-group" + (q ? " open" : "");
+      syllabus.forEach((part, pIdx) => {
+        const partEl = document.createElement("div");
+        partEl.className = "part-group open";
 
-        const header = document.createElement("div");
-        header.className = "topic-header";
-        header.innerHTML = `<span>${topic.topic}</span><span>▾</span>`;
-        header.onclick = () => {
-          topicEl.classList.toggle("open");
-          loadOverview(topic.topic, null, topic.overview);
-        };
-        topicEl.appendChild(header);
+        const partHeader = document.createElement("div");
+        partHeader.className = "part-header";
+        partHeader.innerHTML = `<span>${part.part}</span><span>▾</span>`;
+        partHeader.onclick = () => partEl.classList.toggle("open");
+        partEl.appendChild(partHeader);
 
-        const subList = document.createElement("div");
-        subList.className = "subtopic-list";
-        let topicMatches = topic.topic.toLowerCase().includes(q);
+        const partBody = document.createElement("div");
+        partBody.className = "part-body";
 
-        (topic.subtopics || []).forEach((sub, sIdx) => {
-          const subMatches = sub.title.toLowerCase().includes(q);
-          const matchingCases = (sub.cases || []).filter(c =>
-            !q || topicMatches || subMatches || c.title.toLowerCase().includes(q)
-          );
+        (part.topics || []).forEach((topic, tIdx) => {
+          const topicEl = document.createElement("div");
+          topicEl.className = "topic-block" + (q ? " open" : (pIdx === 0 && tIdx === 0 ? " open" : ""));
 
-          if (q && !topicMatches && !subMatches && matchingCases.length === 0) return;
-
-          const subEl = document.createElement("div");
-          subEl.className = "subtopic-item" + (q ? " open" : "");
-
-          const subHeader = document.createElement("div");
-          subHeader.className = "subtopic-header";
-          subHeader.textContent = sub.title;
-          subHeader.onclick = (e) => {
-            e.stopPropagation();
-            subEl.classList.toggle("open");
-            document.querySelectorAll(".subtopic-header").forEach(el => el.classList.remove("active"));
-            subHeader.classList.add("active");
-            loadOverview(topic.topic, sub.title, sub.overview);
+          const topicHeader = document.createElement("div");
+          topicHeader.className = "topic-header";
+          topicHeader.innerHTML = `<span>${topic.title}</span><span>▾</span>`;
+          topicHeader.onclick = () => {
+            topicEl.classList.toggle("open");
+            loadOverview(topic.title);
           };
-          subEl.appendChild(subHeader);
+          topicEl.appendChild(topicHeader);
 
-          const caseList = document.createElement("div");
-          caseList.className = "case-list";
+          const topicBody = document.createElement("div");
+          topicBody.className = "topic-body";
 
-          matchingCases.forEach((cs) => {
-            const caseId = `${tIdx}-${sIdx}-${(sub.cases || []).indexOf(cs)}`;
-            const row = document.createElement("div");
-            row.className = "case-row";
-            row.dataset.caseId = caseId;
+          (topic.subtopics || []).forEach((sub, sIdx) => {
+            const subCases = (sub.cases || []).map((cs, cIdx) => ({
+              title: typeof cs === "string" ? cs : cs.title,
+              id: `${pIdx}-${tIdx}-${sIdx}-${cIdx}`
+            }));
+            const matches = subCases.filter(c =>
+              !q ||
+              part.part.toLowerCase().includes(q) ||
+              topic.title.toLowerCase().includes(q) ||
+              sub.title.toLowerCase().includes(q) ||
+              c.title.toLowerCase().includes(q)
+            );
+            if (q && matches.length === 0) return;
 
-            const titleSpan = document.createElement("span");
-            titleSpan.className = "case-title";
-            titleSpan.textContent = cs.title;
-            titleSpan.onclick = (e) => {
-              e.stopPropagation();
-              selectCase(caseId);
+            const subEl = document.createElement("div");
+            subEl.className = "subtopic-block" + (q ? " open" : (pIdx === 0 && tIdx === 0 && sIdx === 0 ? " open" : ""));
+
+            const subHeader = document.createElement("div");
+            subHeader.className = "subtopic-header";
+            subHeader.innerHTML = `<span>${sub.title}</span><span>▾</span>`;
+            subHeader.onclick = () => {
+              subEl.classList.toggle("open");
+              loadOverview(sub.title);
             };
+            subEl.appendChild(subHeader);
 
-            const markers = document.createElement("div");
-            markers.className = "markers";
+            const caseList = document.createElement("div");
+            caseList.className = "case-list";
 
-            const readBtn = document.createElement("button");
-            readBtn.className = "icon-btn read-dot" + (state.read[caseId] ? " is-read" : "");
-            readBtn.textContent = "●";
-            readBtn.title = "Toggle Read";
-            readBtn.onclick = (e) => {
-              e.stopPropagation();
-              state.read[caseId] = !state.read[caseId];
-              readBtn.classList.toggle("is-read", !!state.read[caseId]);
-              saveState();
-            };
+            matches.forEach(c => {
+              const row = document.createElement("div");
+              row.className = "case-row" + (currentCase && currentCase.id === c.id ? " active" : "");
+              row.dataset.id = c.id;
 
-            const starBtn = document.createElement("button");
-            starBtn.className = "icon-btn star-btn" + (state.starred[caseId] ? " is-starred" : "");
-            starBtn.textContent = "★";
-            starBtn.title = "Toggle Star";
-            starBtn.onclick = (e) => {
-              e.stopPropagation();
-              state.starred[caseId] = !state.starred[caseId];
-              starBtn.classList.toggle("is-starred", !!state.starred[caseId]);
-              saveState();
-            };
+              const tSpan = document.createElement("span");
+              tSpan.className = "case-title";
+              tSpan.textContent = c.title;
+              tSpan.onclick = () => selectCase(c.id);
 
-            markers.appendChild(readBtn);
-            markers.appendChild(starBtn);
-            row.appendChild(titleSpan);
-            row.appendChild(markers);
-            caseList.appendChild(row);
+              const markers = document.createElement("div");
+              markers.className = "markers";
+
+              const starBtn = document.createElement("button");
+              starBtn.className = "icon-btn" + (state.starred[c.id] ? " is-starred" : "");
+              starBtn.textContent = "★";
+              starBtn.title = "Star case";
+              starBtn.onclick = (e) => {
+                e.stopPropagation();
+                state.starred[c.id] = !state.starred[c.id];
+                starBtn.classList.toggle("is-starred", !!state.starred[c.id]);
+                saveState();
+              };
+
+              const noteMarker = document.createElement("button");
+              noteMarker.className = "icon-btn" + (state.notes[c.id] ? " has-note" : (state.read[c.id] ? " is-read" : ""));
+              noteMarker.textContent = "🔖";
+              noteMarker.title = "Toggle Read / Open Note";
+              noteMarker.onclick = (e) => {
+                e.stopPropagation();
+                selectCase(c.id);
+                document.getElementById("notePanel").classList.add("open");
+              };
+
+              markers.appendChild(starBtn);
+              markers.appendChild(noteMarker);
+              row.appendChild(tSpan);
+              row.appendChild(markers);
+              caseList.appendChild(row);
+            });
+
+            subEl.appendChild(caseList);
+            topicBody.appendChild(subEl);
           });
 
-          subEl.appendChild(caseList);
-          subList.appendChild(subEl);
+          topicEl.appendChild(topicBody);
+          partBody.appendChild(topicEl);
         });
 
-        topicEl.appendChild(subList);
-        if (!q || topicMatches || subList.children.length > 0) {
-          container.appendChild(topicEl);
-        }
+        partEl.appendChild(partBody);
+        container.appendChild(partEl);
       });
     }
 
-    async function loadOverview(topicTitle, subTitle, customPath) {
-      currentTopic = topicTitle;
-      currentSubtopic = subTitle;
+    async function loadOverview(label) {
+      currentOverviewLabel = label;
       const midTitle = document.getElementById("midTitle");
       const midBody = document.getElementById("midBody");
-      const displayLabel = subTitle ? `${topicTitle} — ${subTitle}` : topicTitle;
-      midTitle.textContent = pdfMode ? `PDF: ${displayLabel}` : `Overview: ${displayLabel}`;
+      const safeLabel = sanitize(label);
 
-      if (pdfMode) {
-        const pdfPath = `PDFs/${sanitizeFilename(subTitle || topicTitle)}.pdf`;
+      if (topicPdfMode) {
+        const pdfPath = `PDFs/${safeLabel}.pdf`;
+        midTitle.textContent = `PDF: ${label}`;
         midBody.innerHTML = `<iframe class="pdf-frame" src="${pdfPath}"></iframe>`;
         return;
       }
 
-      const path = customPath || `Overviews/${sanitizeFilename(subTitle || topicTitle)}.txt`;
+      const path = `Overviews/${safeLabel}.txt`;
+      midTitle.textContent = `Overview: ${label}`;
       try {
         const res = await fetch(path);
-        if (!res.ok) throw new Error("Not found");
+        if (!res.ok) throw new Error();
         const text = await res.text();
-        const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        midBody.innerHTML = `<div class="content-text">${highlightArticles(escaped)}</div>`;
+        midBody.innerHTML = `<div class="content-area">${text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>`;
       } catch {
-        midBody.innerHTML = `<div class="empty-state">No overview file found yet at:<br><code>${path}</code></div>`;
+        midBody.innerHTML = `<div class="empty-state">No overview file found at <code>${path}</code>.</div>`;
       }
     }
 
-    async function renderCurrentCase() {
+    async function renderCaseContent() {
       if (!currentCase) return;
-      const container = document.getElementById("digestContainer");
+      const rightContent = document.getElementById("rightContent");
 
       if (casePdfMode) {
         try {
           const check = await fetch(currentCase.pdf, { method: "HEAD" });
-          if (!check.ok) throw new Error("PDF not found");
-          container.innerHTML = `<iframe class="pdf-frame" src="${currentCase.pdf}"></iframe>`;
+          if (!check.ok) throw new Error();
+          rightContent.innerHTML = `<iframe class="pdf-frame" src="${currentCase.pdf}"></iframe>`;
         } catch {
-          container.innerHTML = `<div class="empty-state">Case PDF not found yet at:<br><code>${currentCase.pdf}</code><br><br>Upload the PDF to that path (or add a custom <code>"pdf"</code> path in <code>syllabus.json</code>).</div>`;
+          rightContent.innerHTML = `<div class="empty-state">No case PDF found at <code>${currentCase.pdf}</code>.</div>`;
         }
+        return;
+      }
+
+      if (state.pasted[currentCase.id]) {
+        rightContent.innerHTML = state.pasted[currentCase.id];
         return;
       }
 
       try {
         const res = await fetch(currentCase.file);
-        if (!res.ok) throw new Error("Not found");
-        currentDigestRaw = await res.text();
-        container.innerHTML = formatDigest(currentDigestRaw);
+        if (!res.ok) throw new Error();
+        const text = await res.text();
+        rightContent.textContent = text;
       } catch {
-        currentDigestRaw = "";
-        container.innerHTML = `<div class="empty-state">Digest file not found yet at:<br><code>${currentCase.file}</code></div>`;
+        rightContent.innerHTML = `<div class="empty-state">No digest file found at <code>${currentCase.file}</code>. Click <strong>📋 Paste</strong> above to paste a digest directly.</div>`;
       }
     }
 
-    async function selectCase(caseId) {
-      const item = flatCases.find(c => c.id === caseId);
+    async function selectCase(id) {
+      const item = flatCases.find(c => c.id === id);
       if (!item) return;
       currentCase = item;
 
       document.querySelectorAll(".case-row").forEach(el => {
-        el.classList.toggle("active", el.dataset.caseId === caseId);
+        el.classList.toggle("active", el.dataset.id === id);
       });
 
       document.getElementById("rightTitle").textContent = item.title;
-      document.getElementById("markReadBtn").textContent = state.read[caseId] ? "Unread" : "Mark Read";
-      document.getElementById("noteTextarea").value = state.notes[caseId] || "";
-
-      await renderCurrentCase();
+      document.getElementById("markReadBtn").textContent = state.read[id] ? "Unread" : "Mark as Read";
+      document.getElementById("noteTextarea").value = state.notes[id] || "";
+      await renderCaseContent();
     }
 
-    // Controls
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      renderTree(e.target.value);
-    });
+    // Events
+    document.getElementById("searchInput").addEventListener("input", (e) => renderTree(e.target.value));
 
     document.getElementById("expandAllBtn").onclick = () => {
-      document.querySelectorAll(".topic-group, .subtopic-item").forEach(el => el.classList.add("open"));
+      document.querySelectorAll(".part-group, .topic-block, .subtopic-block").forEach(el => el.classList.add("open"));
     };
 
     document.getElementById("collapseAllBtn").onclick = () => {
-      document.querySelectorAll(".topic-group, .subtopic-item").forEach(el => el.classList.remove("open"));
+      document.querySelectorAll(".part-group, .topic-block, .subtopic-block").forEach(el => el.classList.remove("open"));
     };
 
-    document.getElementById("togglePdfBtn").onclick = () => {
-      pdfMode = !pdfMode;
-      document.getElementById("togglePdfBtn").textContent = pdfMode ? "Overview View" : "Topic PDF View";
-      if (currentTopic) loadOverview(currentTopic, currentSubtopic, null);
+    document.getElementById("toggleTopicPdfBtn").onclick = (e) => {
+      topicPdfMode = !topicPdfMode;
+      e.target.classList.toggle("active", topicPdfMode);
+      if (currentOverviewLabel) loadOverview(currentOverviewLabel);
     };
 
-    document.getElementById("toggleCasePdfBtn").onclick = () => {
+    document.getElementById("fontDecBtn").onclick = () => {
+      state.fontScale = Math.max(0.8, +(state.fontScale - 0.1).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", state.fontScale);
+      saveState();
+    };
+
+    document.getElementById("fontIncBtn").onclick = () => {
+      state.fontScale = Math.min(1.8, +(state.fontScale + 0.1).toFixed(2));
+      document.documentElement.style.setProperty("--font-scale", state.fontScale);
+      saveState();
+    };
+
+    document.getElementById("casePdfBtn").onclick = (e) => {
       casePdfMode = !casePdfMode;
-      const btn = document.getElementById("toggleCasePdfBtn");
-      btn.textContent = casePdfMode ? "Text Digest" : "Case PDF";
-      btn.classList.toggle("active", casePdfMode);
-      if (currentCase) renderCurrentCase();
+      e.currentTarget.classList.toggle("active", casePdfMode);
+      if (currentCase) renderCaseContent();
     };
 
-    document.getElementById("toggleNoteBtn").onclick = () => {
+    document.getElementById("noteBtn").onclick = () => {
       document.getElementById("notePanel").classList.toggle("open");
     };
 
@@ -754,17 +860,14 @@
       if (!currentCase) return;
       const id = currentCase.id;
       state.read[id] = !state.read[id];
-      document.getElementById("markReadBtn").textContent = state.read[id] ? "Unread" : "Mark Read";
-      const dot = document.querySelector(`.case-row[data-case-id="${id}"] .read-dot`);
-      if (dot) dot.classList.toggle("is-read", !!state.read[id]);
+      document.getElementById("markReadBtn").textContent = state.read[id] ? "Unread" : "Mark as Read";
       saveState();
     };
 
     document.getElementById("copyRatioBtn").onclick = () => {
-      if (!currentDigestRaw) return;
-      const match = currentDigestRaw.match(/RATIO(?:\s+DECIDENDI)?:?([\s\S]*?)(?:\n(?:FALLO|DISPOSITIVE)|$)/i);
-      const textToCopy = match ? match[1].trim() : currentDigestRaw;
-      navigator.clipboard.writeText(textToCopy).then(() => {
+      const text = document.getElementById("rightContent").innerText || "";
+      if (!text.trim()) return;
+      navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copyRatioBtn");
         btn.textContent = "Copied!";
         setTimeout(() => btn.textContent = "Copy Ratio", 1200);
@@ -775,8 +878,28 @@
       if (!flatCases.length) return;
       if (!currentCase) return selectCase(flatCases[0].id);
       const idx = flatCases.findIndex(c => c.id === currentCase.id);
-      const next = flatCases[(idx + 1) % flatCases.length];
-      selectCase(next.id);
+      selectCase(flatCases[(idx + 1) % flatCases.length].id);
+    };
+
+    // Paste Modal
+    document.getElementById("pasteBtn").onclick = () => {
+      if (!currentCase) return;
+      document.getElementById("pasteEditor").innerHTML = state.pasted[currentCase.id] || "";
+      document.getElementById("pasteModal").classList.add("open");
+    };
+
+    document.getElementById("cancelPasteBtn").onclick = () => {
+      document.getElementById("pasteModal").classList.remove("open");
+    };
+
+    document.getElementById("savePasteBtn").onclick = () => {
+      if (!currentCase) return;
+      state.pasted[currentCase.id] = document.getElementById("pasteEditor").innerHTML;
+      saveState();
+      casePdfMode = false;
+      document.getElementById("casePdfBtn").classList.remove("active");
+      document.getElementById("pasteModal").classList.remove("open");
+      renderCaseContent();
     };
 
     loadSyllabus();
