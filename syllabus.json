@@ -1,1 +1,245 @@
+[
+  {
+    "topic": "REVIEW OF POST JUDGMENT REMEDIES",
+    "subtopics": [
+      {
+        "title": "I. Remedies BEFORE a judgment becomes final and executory",
+        "cases": [
+          { "title": "a. Motion for reconsideration (Rules 37, 52)" },
+          { "title": "b. Motion for new trial (Rules 37, 53)" },
+          { "title": "c. Appeal (Rules 40, 41, 42, 43, 45)" }
+        ]
+      },
+      {
+        "title": "II. Remedies AFTER judgment becomes final and executory",
+        "cases": [
+          { "title": "a. Petition for relief from judgment (Rule 38)" },
+          { "title": "b. Action to annul a judgment (Rule 47)" },
+          { "title": "c. Certiorari (Rule 65)" },
+          { "title": "d. Collateral attack of a judgment" }
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "1. Appeal",
+    "subtopics": [
+      {
+        "title": "1.1 General principles & Fresh Period Rule",
+        "cases": [
+          { "title": "Neypes, et al. v. Court of Appeals, G.R. No. 141524, September 14, 2005" },
+          { "title": "Yu v. Hon. Samson Tatad, G.R. No. 170979, February 9, 2011" },
+          { "title": "Puerto del Sol, Inc. v. Hon. Gabaen, G.R. No. 212607, March 27, 2019" },
+          { "title": "Heirs of H. Zayco, et al. v. Hinlo, Jr., G.R. No. 170243, April 16, 2008" },
+          { "title": "Madarang v. Spouses Morales, G.R. No. 199283, June 9, 2014" },
+          { "title": "Francisco v. Puno, G.R. No. L-55694, October 23, 1981" },
+          { "title": "De la Cruz v. Andres, G.R. No. 161864, April 27, 2007" }
+        ]
+      },
+      {
+        "title": "1.2 Modes of appeal & Cognate rules (Rules 40, 41, 42, 43, 45)",
+        "cases": [
+          { "title": "San Lorenzo Ruiz Builders, et al. v. Bayang, G.R. No. 194702, April 20, 2015" },
+          { "title": "Fortune Life Insurance Company v. Commission on Audit, G.R. No. 213525, January 27, 2015" },
+          { "title": "Belo Medical Group v. Santos, G.R. No. 185894, August 30, 2017" },
+          { "title": "Global Medical Center of Laguna v. Ross Systems International, G.R. No. 230112, May 11, 2021" },
+          { "title": "Martinez v. Court of Appeals, 358 SCRA 38, May 21, 2001" },
+          { "title": "Fontanar v. Bonsubre, 145 SCRA 663, November 25, 1986" },
+          { "title": "Manalili v. De Leon, G.R. No. 140858, November 27, 2001" },
+          { "title": "Gonzales v. Pe, G.R. No. 167398, August 8, 2011" },
+          { "title": "Boardwalk Business Ventures, Inc. v. Villareal, G.R. No. 181182, April 10, 2013" },
+          { "title": "De Vera v. Santiago, Jr., G.R. No. 179457, June 22, 2015" },
+          { "title": "Immaculate Concepcion Academy v. Camilon, G.R. No. 188035, July 2, 2014" },
+          { "title": "ALPHA-PCM, Inc. v. Bulasao, et al., March 19, 2012" },
+          { "title": "San Pedro v. Spouses Trinidad, G.R. No. 272300, April 7, 2025" },
+          { "title": "Macaslang v. Zamora, May 30, 2011" },
+          { "title": "Intramuros Administration v. Offshore Dev Co., G.R. No. 196795, March 7, 2018" },
+          { "title": "Macawiwili Gold Mining and Development Co., Inc. v. CA, G.R. No. 11514, October 12, 1998" },
+          { "title": "LBP v. CA, G.R. No. 190660, August 11, 2011" },
+          { "title": "Sales v. Ong, G.R. No. 132197, August 16, 2005" },
+          { "title": "Contes v. Office of the Ombudsman, G.R. No. 187896-97, January 10, 2013" },
+          { "title": "People of the Philippines v. Olpindo, G.R. No. 252861, February 15, 2022" }
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "2. Provisional Remedies (Rules 57 to 61)",
+    "subtopics": [
+      {
+        "title": "2.1-2.4 Preliminary Attachment (Rule 57)",
+        "cases": [
+          { "title": "PCIB v. Alejandro, G.R. No. 175587, September 21, 2007" },
+          { "title": "PBCom v. CA, G.R. No. 115678, 119723, February 23, 2001" },
+          { "title": "Cuartero v. CA, G.R. No. 102448, August 5, 1992" },
+          { "title": "Manacop v. CA, G.R. No. 97898, August 11, 1997" },
+          { "title": "BF Homes, Inc. v. CA, 190 SCRA 262 (1990)" },
+          { "title": "Davao Light and Power Company, Inc. v. CA, G.R. No. 93262, December 29, 1991" }
+        ]
+      },
+      {
+        "title": "2.5 Preliminary Injunction (Rule 58)",
+        "cases": [
+          { "title": "Delos Santos v. MetroBank, G.R. No. 153852, October 24, 2012" },
+          { "title": "Heirs of Melencio Yu v. CA, G.R. No. 182371, September 4, 2013" },
+          { "title": "Sunrise Corporation v. CA, G.R. No. 158836, September 30, 2015" },
+          { "title": "Primo Co, Sr., et al. v. The Philippine Canine Club, Inc., G.R. No. 190112, April 22, 2015" },
+          { "title": "Spouses Yap v. International Exchange Bank, G.R. No. 175145, March 28, 2008" },
+          { "title": "Cafino v. Nicolas, G.R. No. 137655, August 25, 1999" }
+        ]
+      },
+      {
+        "title": "2.6 Receivership (Rule 59)",
+        "cases": [
+          { "title": "Commodities Storage and Ice Plant, Corp. v. CA, G.R. No. 125008, June 19, 1997" }
+        ]
+      },
+      {
+        "title": "2.7 Replevin (Rule 60)",
+        "cases": [
+          { "title": "PSSpt Uy, et al. v. Sergio Jr., and Jacalan, G.R. No. 232814, February 3, 2021" },
+          { "title": "BA Finance Corporation v. CA, G.R. No. 102998, July 5, 1996" },
+          { "title": "Navarro v. Escobido, G.R. No. 153788, November 27, 2009" },
+          { "title": "Serg's Product, Inc. v. PCI Leasing and Finance, Inc., G.R. No. 137705, August 22, 2000" },
+          { "title": "Rivera v. Vargas, G.R. No. 165895, June 5, 2009" }
+        ]
+      },
+      {
+        "title": "2.8 Support / Alimony Pendente Lite (Rule 61)",
+        "cases": [
+          { "title": "Reyes v. Lim, G.R. No. 132241, August 11, 2003" },
+          { "title": "Brocka, et al. v. Enrile, et al., G.R. No. 69863-65, December 10, 1990" },
+          { "title": "Dynamic Builders & Construction Co. (Phil.), Inc. v. Hon. Presbitero, G.R. No. 174202, April 7, 2015" },
+          { "title": "Fernandez, et al. v. NAPOCOR, G.R. No. 145328, March 23, 2006" },
+          { "title": "DPWH v. City Advertising Ventures Corp., G.R. No. 182944, November 9, 2016" }
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "3. Special Civil Actions (Rules 62 to 71)",
+    "subtopics": [
+      {
+        "title": "3.1 Interpleader (Rule 62)",
+        "cases": [
+          { "title": "Petra Carpio Vda. De Camilo, et al. v. Hon. Arcamo, G.R. No. L-15653, September 29, 1961" },
+          { "title": "McMicking v. Martinez, 15 Phil 204" },
+          { "title": "Wack-Wack Golf & Country Club, Inc. v. Lee Won, G.R. No. L-23851, March 26, 1976" }
+        ]
+      },
+      {
+        "title": "3.2 Declaratory Relief and Similar Remedies (Rule 63)",
+        "cases": [
+          { "title": "Carmen Danao Malana, et al. v. Benigno Tappa, et al., G.R. No. 181303, September 17, 2009" },
+          { "title": "Heirs of Valeriano Concha, Sr. v. Sps. Lumocso, G.R. No. 158121, December 21, 2007" },
+          { "title": "Almazan v. Bacolod, G.R. No. 227529, June 16, 2021" },
+          { "title": "Salvador v. Patricia, Inc., G.R. No. 195834, November 9, 2016" },
+          { "title": "Sabitsana v. Muertegui, G.R. No. 181359, August 5, 2013" },
+          { "title": "Macasiano v. NHA, G.R. No. 107921, July 1, 1993" },
+          { "title": "Gamboa v. Secretary Teves, G.R. No. 176579, June 28, 2011" },
+          { "title": "Diaz v. Secretary of Finance, 654 SCRA 96" }
+        ]
+      },
+      {
+        "title": "3.3 Review of COMELEC and COA Judgments (Rule 64)",
+        "cases": [
+          { "title": "Oriondo v. COA, G.R. No. 211293, June 4, 2019" },
+          { "title": "Flores v. COMELEC, G.R. No. 89604, April 20, 1990" },
+          { "title": "Pates v. COMELEC, G.R. No. 184915, June 30, 2009" },
+          { "title": "Sabili v. COMELEC and Librea, G.R. No. 193261, April 24, 2012" },
+          { "title": "Mitra v. COMELEC, G.R. No. 191938, July 2, 2010" },
+          { "title": "Amora v. COMELEC, G.R. No. 192280, January 25, 2011" }
+        ]
+      },
+      {
+        "title": "3.4 Certiorari, Prohibition and Mandamus (Rule 65)",
+        "cases": [
+          { "title": "Philippine Bank Communications v. Court of Appeals, G.R. No. 218901, February 15, 2017" },
+          { "title": "Martillano v. Court of Appeals, G.R. No. 148277, June 29, 2004" },
+          { "title": "Santos v. Orda, G.R. No. 189402, May 6, 2010" },
+          { "title": "Yusay v. CA, G.R. No. 156684, April 6, 2011" },
+          { "title": "Cuevas v. Macatangay, G.R. No. 208506, February 22, 2017" },
+          { "title": "Zoleta v. LBP, August 9, 2017" },
+          { "title": "Villanueva v. JBC, April 7, 2015" },
+          { "title": "City of Manila v. Grecia-Cuerdo, 715 SCRA 182" },
+          { "title": "Bonifacio Law Office v. Judge Bellosillo, 442 SCRA 257 (2002)" },
+          { "title": "KMU v. Pres. Aquino, G.R. No. 210500, April 2, 2019" },
+          { "title": "Velasco v. Speaker Belmonte, G.R. No. 211140, January 12, 2016" },
+          { "title": "Pagoda Philippines, Inc. v. Canning, Inc., October 11, 2005" },
+          { "title": "De Castro v. JBC, March 17, 2010" },
+          { "title": "Cudia v. The Superintendent of the PMA, G.R. No. 211362, February 24, 2015" },
+          { "title": "Go-Yu v. Yu, April 3, 2019" },
+          { "title": "Araullo v. Aquino III, 737 Phil. 457" }
+        ]
+      },
+      {
+        "title": "3.5 Quo Warranto (Rule 66)",
+        "cases": [
+          { "title": "Topacio v. Associate Justice of the Sandiganbayan Ong, G.R. No. 179895, December 18, 2008" },
+          { "title": "Unilongco, et al. v. Court of Appeals, G.R. No. 123910, April 5, 1999" },
+          { "title": "Republic of the Phils. v. Sereno, G.R. No. 237428, May 11 and June 18, 2018" },
+          { "title": "Arroyo v. Brito, G.R. No. 202860, April 10, 2019" },
+          { "title": "Aguinaldo v. Aquino, November 29, 2016" }
+        ]
+      },
+      {
+        "title": "3.6 Expropriation (Rule 67)",
+        "cases": [
+          { "title": "DepEd v. Caleda, April 21, 2025" },
+          { "title": "Barangay San Roque, Talisay Cebu v. Heirs of Francisco Pastor, G.R. No. 138896, June 20, 2000" },
+          { "title": "PLDT v. Citi Appliance MC Corporation, G.R. No. 214546, October 9, 2019" },
+          { "title": "NPC v. Spouses Llorin, G.R. No. 195217, January 13, 2021" },
+          { "title": "Municipality of Cordova v. Pathfinder Development Corp., G.R. No. 205544, June 29, 2016" },
+          { "title": "Republic v. BPI, G.R. No. 203039, September 11, 2013" }
+        ]
+      },
+      {
+        "title": "3.7 Foreclosure of Real Estate Mortgage (Rule 68)",
+        "cases": [
+          { "title": "Spouses Libiran v. Elisan Credit Corporation, G.R. No. 255239, February 13, 2023" },
+          { "title": "Rosales v. Spouses Alfonso, G.R. No. 137792, August 12, 2003" },
+          { "title": "Roldan v. Sps. Barrios, et al., G.R. No. 214803, April 23, 2018" }
+        ]
+      },
+      {
+        "title": "3.8 Partition (Rule 69)",
+        "cases": [
+          { "title": "Barrido v. Nonato, G.R. No. 176492, October 20, 2014" },
+          { "title": "Agarado v. Librando-Agarado, G.R. No. 212413, June 6, 2018" },
+          { "title": "Sps. Butiong and Villafria v. Plazo and Alaras, G.R. No. 187524, August 5, 2015" },
+          { "title": "Lilia B. Adaza, et al. v. Florante Baylon, G.R. No. 182435, August 13, 2012" },
+          { "title": "Agcaoili v. Mata, G.R. No. 224414, February 26, 2020" }
+        ]
+      },
+      {
+        "title": "3.9 Forcible Entry and Unlawful Detainer (Rule 70 & A.M. No. 08-8-7-SC)",
+        "cases": [
+          { "title": "Sarmienta v. Manalite Homeowners Association, Inc., G.R. No. 182953, October 11, 2010" },
+          { "title": "Arquelada v. Philippine Veterans Bank, G.R. No. 139137, March 31, 2000" },
+          { "title": "Aznar Brothers Realty Company v. Court of Appeals, G.R. No. 128102, March 7, 2000" },
+          { "title": "Reburiano v. De Vera, G.R. No. 243896, July 15, 2020" },
+          { "title": "Optima Realty Corporation v. Hertz Phil. Exclusive Cars, Inc., January 9, 2013" },
+          { "title": "National Power Corporation v. Spouses Asoque, G.R. No. 172507, September 14, 2016" }
+        ]
+      },
+      {
+        "title": "3.10 Contempt (Rule 71)",
+        "cases": [
+          { "title": "Capitol Hills Golf & Country Club, Inc. v. Sanchez, G.R. No. 182738, February 24, 2014" },
+          { "title": "Robosa v. NLRC, February 8, 2012" }
+        ]
+      },
+      {
+        "title": "3.11 Special Civil Actions on Environmental Cases (A.M. No. 09-6-8-SC)",
+        "cases": [
+          { "title": "Resident Marine Mammals of Tañon Strait v. Reyes, G.R. Nos. 180771 & 181527, April 21, 2015" },
+          { "title": "Segovia, et al. v. The Climate Change Commission, G.R. No. 211010, March 7, 2017" },
+          { "title": "Osmeña v. Garganera, et al., G.R. No. 231164, March 20, 2018" },
+          { "title": "MMDA v. Concerned Residents of Manila Bay, G.R. Nos. 171947-48, December 18, 2008" },
+          { "title": "Baquirin, et al. v. Dela Rosa, et al., G.R. No. 233930, July 11, 2023" }
+        ]
+      }
+    ]
+  }
+]
 
