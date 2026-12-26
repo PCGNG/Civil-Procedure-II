@@ -89,15 +89,17 @@
       background: var(--primary-light);
       color: var(--primary);
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
     }
 
-    .btn-action:hover {
+    .btn-action:hover,
+    .btn-action.active {
       background: var(--accent-pink-soft);
       border-color: var(--accent-pink);
     }
@@ -132,6 +134,7 @@
       justify-content: space-between;
       gap: 6px;
       flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .pane-title {
@@ -357,8 +360,10 @@
     .pdf-frame {
       width: 100%;
       height: 100%;
-      border: none;
-      min-height: 450px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-height: 520px;
+      background: #fff;
     }
 
     .empty-state {
@@ -366,6 +371,7 @@
       font-style: italic;
       font-size: 0.95rem;
       padding: 20px 6px;
+      line-height: 1.5;
     }
 
     .progress-text {
@@ -394,7 +400,7 @@
       <span class="progress-text" id="progressCounter">0 / 0 read</span>
       <button class="btn" id="expandAllBtn">Expand All</button>
       <button class="btn" id="collapseAllBtn">Collapse All</button>
-      <button class="btn" id="togglePdfBtn">PDF View</button>
+      <button class="btn" id="togglePdfBtn">Topic PDF View</button>
       <button class="btn" id="toggleNoteBtn">📌 Note</button>
     </div>
   </header>
@@ -411,7 +417,7 @@
       </div>
     </section>
 
-    <!-- Middle Pane: Overview / PDF Viewer -->
+    <!-- Middle Pane: Overview / Topic PDF Viewer -->
     <section class="pane" id="midPane">
       <div class="pane-header">
         <span class="pane-title" id="midTitle">Topic Overview</span>
@@ -421,11 +427,12 @@
       </div>
     </section>
 
-    <!-- Right Pane: Case Digest -->
+    <!-- Right Pane: Case Digest / Per-Case PDF Viewer -->
     <section class="pane" id="rightPane">
       <div class="pane-header">
         <span class="pane-title" id="rightTitle">Case Digest</span>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-action" id="toggleCasePdfBtn" title="Switch between text digest and case PDF">Case PDF</button>
           <button class="btn-action" id="markReadBtn" title="Toggle read status">Mark Read</button>
           <button class="btn-action" id="copyRatioBtn" title="Copy Ratio Decidendi">Copy Ratio</button>
           <button class="btn-action" id="nextCaseBtn" title="Go to next case">Next Case →</button>
@@ -433,7 +440,7 @@
       </div>
       <div class="pane-body">
         <div id="digestContainer">
-          <div class="empty-state">Select a case from the syllabus tree to load its digest from <code>Digests/</code>.</div>
+          <div class="empty-state">Select a case from the syllabus tree to load its text digest from <code>Digests/</code> or its PDF from <code>PDFs/</code>.</div>
         </div>
 
         <div class="note-panel" id="notePanel">
@@ -457,7 +464,8 @@
     let currentSubtopic = null;
     let currentCase = null;
     let currentDigestRaw = "";
-    let pdfMode = false;
+    let pdfMode = false;      // Middle pane: Topic PDF
+    let casePdfMode = false;  // Right pane: Per-case PDF
 
     const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     state.read = state.read || {};
@@ -511,12 +519,15 @@
         syllabusData.forEach((topic, tIdx) => {
           (topic.subtopics || []).forEach((sub, sIdx) => {
             (sub.cases || []).forEach((cs, cIdx) => {
+              const safeTopic = sanitizeFilename(topic.topic);
+              const safeTitle = sanitizeFilename(cs.title);
               flatCases.push({
                 id: `${tIdx}-${sIdx}-${cIdx}`,
                 topic: topic.topic,
                 subtopic: sub.title,
                 title: cs.title,
-                file: cs.file || `Digests/${sanitizeFilename(topic.topic)}/${sanitizeFilename(cs.title)}.txt`
+                file: cs.file || `Digests/${safeTopic}/${safeTitle}.txt`,
+                pdf: cs.pdf || `PDFs/${safeTopic}/${safeTitle}.pdf`
               });
             });
           });
@@ -577,7 +588,7 @@
           const caseList = document.createElement("div");
           caseList.className = "case-list";
 
-          matchingCases.forEach((cs, cIdx) => {
+          matchingCases.forEach((cs) => {
             const caseId = `${tIdx}-${sIdx}-${(sub.cases || []).indexOf(cs)}`;
             const row = document.createElement("div");
             row.className = "case-row";
@@ -660,6 +671,32 @@
       }
     }
 
+    async function renderCurrentCase() {
+      if (!currentCase) return;
+      const container = document.getElementById("digestContainer");
+
+      if (casePdfMode) {
+        try {
+          const check = await fetch(currentCase.pdf, { method: "HEAD" });
+          if (!check.ok) throw new Error("PDF not found");
+          container.innerHTML = `<iframe class="pdf-frame" src="${currentCase.pdf}"></iframe>`;
+        } catch {
+          container.innerHTML = `<div class="empty-state">Case PDF not found yet at:<br><code>${currentCase.pdf}</code><br><br>Upload the PDF to that path (or add a custom <code>"pdf"</code> path in <code>syllabus.json</code>).</div>`;
+        }
+        return;
+      }
+
+      try {
+        const res = await fetch(currentCase.file);
+        if (!res.ok) throw new Error("Not found");
+        currentDigestRaw = await res.text();
+        container.innerHTML = formatDigest(currentDigestRaw);
+      } catch {
+        currentDigestRaw = "";
+        container.innerHTML = `<div class="empty-state">Digest file not found yet at:<br><code>${currentCase.file}</code></div>`;
+      }
+    }
+
     async function selectCase(caseId) {
       const item = flatCases.find(c => c.id === caseId);
       if (!item) return;
@@ -673,16 +710,7 @@
       document.getElementById("markReadBtn").textContent = state.read[caseId] ? "Unread" : "Mark Read";
       document.getElementById("noteTextarea").value = state.notes[caseId] || "";
 
-      const container = document.getElementById("digestContainer");
-      try {
-        const res = await fetch(item.file);
-        if (!res.ok) throw new Error("Not found");
-        currentDigestRaw = await res.text();
-        container.innerHTML = formatDigest(currentDigestRaw);
-      } catch {
-        currentDigestRaw = "";
-        container.innerHTML = `<div class="empty-state">Digest file not found yet at:<br><code>${item.file}</code></div>`;
-      }
+      await renderCurrentCase();
     }
 
     // Controls
@@ -700,8 +728,16 @@
 
     document.getElementById("togglePdfBtn").onclick = () => {
       pdfMode = !pdfMode;
-      document.getElementById("togglePdfBtn").textContent = pdfMode ? "Overview View" : "PDF View";
+      document.getElementById("togglePdfBtn").textContent = pdfMode ? "Overview View" : "Topic PDF View";
       if (currentTopic) loadOverview(currentTopic, currentSubtopic, null);
+    };
+
+    document.getElementById("toggleCasePdfBtn").onclick = () => {
+      casePdfMode = !casePdfMode;
+      const btn = document.getElementById("toggleCasePdfBtn");
+      btn.textContent = casePdfMode ? "Text Digest" : "Case PDF";
+      btn.classList.toggle("active", casePdfMode);
+      if (currentCase) renderCurrentCase();
     };
 
     document.getElementById("toggleNoteBtn").onclick = () => {
@@ -747,4 +783,3 @@
   </script>
 </body>
 </html>
-
